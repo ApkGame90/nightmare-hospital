@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NightmareHospital" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/horror_blood</item>
+        <item name="colorPrimaryVariant">@color/horror_black</item>
+        <item name="colorOnPrimary">@color/horror_text</item>
+        <item name="colorSecondary">@color/horror_sick_green</item>
+        <item name="android:windowBackground">@color/horror_black</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/horror_black</item>
+        <item name="android:navigationBarColor">@color/horror_black</item>
+    </style>
+</resources>

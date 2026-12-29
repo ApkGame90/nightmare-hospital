@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gameRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/horror_black">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.nightmarehospital.game.ui.TouchControlsView
+        android:id="@+id/touchControlsView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Blood / fear vignette overlay -->
+    <View
+        android:id="@+id/dangerVignette"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.0"
+        android:background="#FF6E0A0E"
+        android:clickable="false"
+        android:focusable="false" />
+
+    <!-- Crosshair dot -->
+    <View
+        android:id="@+id/crosshair"
+        android:layout_width="6dp"
+        android:layout_height="6dp"
+        android:layout_gravity="center"
+        android:alpha="0.7"
+        android:background="@drawable/slot_bg"
+        android:clickable="false" />
+
+    <!-- Top-left HUD: Room, Objective, Noise/Battery -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="12dp"
+        android:background="@drawable/panel_horror"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/tvRoomName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.08"
+            android:text="RECEPTION"
+            android:textColor="@color/horror_text"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvObjective"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxWidth="250dp"
+            android:text="Find an escape route before he finds you."
+            android:textColor="@color/horror_amber"
+            android:textSize="10sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvBattery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LIGHT 100%"
+                android:textColor="@color/horror_sick_green"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/tvStamina"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="STAMINA 100%"
+                android:textColor="@color/horror_text_dim"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/tvDocs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="DOCS 0/4"
+                android:textColor="@color/horror_text_dim"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Top-right HUD: Pause & Bag -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnInventory"
+            android:layout_width="64dp"
+            android:layout_height="38dp"
+            android:background="@drawable/btn_horror_secondary"
+            android:text="@string/inventory"
+            android:textColor="@color/horror_text"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnPause"
+            android:layout_width="70dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/btn_horror_secondary"
+            android:text="@string/pause"
+            android:textColor="@color/horror_text"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Center interaction / status prompt -->
+    <TextView
+        android:id="@+id/tvPrompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="92dp"
+        android:background="@drawable/panel_horror"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/horror_text"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <!-- Bottom-center killer / toast alert -->
+    <TextView
+        android:id="@+id/tvMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/panel_horror"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/horror_text"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <!-- Right-side mobile action buttons -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="18dp"
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFlashlight"
+                android:layout_width="68dp"
+                android:layout_height="44dp"
+                android:background="@drawable/btn_horror_secondary"
+                android:text="@string/flashlight"
+                android:textColor="@color/horror_amber"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnDrop"
+                android:layout_width="68dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/btn_horror_secondary"
+                android:text="@string/drop"
+                android:textColor="@color/horror_text"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCrouch"
+                android:layout_width="68dp"
+                android:layout_height="44dp"
+                android:background="@drawable/btn_horror_secondary"
+                android:text="@string/crouch"
+                android:textColor="@color/horror_text"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnRun"
+                android:layout_width="68dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/btn_horror_secondary"
+                android:text="@string/run"
+                android:textColor="@color/horror_text"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnInteract"
+            android:layout_width="144dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/btn_horror"
+            android:text="@string/interact"
+            android:textColor="@color/horror_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="horror_black">#FF060708</color>
+    <color name="horror_dark">#FF0F1314</color>
+    <color name="horror_panel">#CC101415</color>
+    <color name="horror_border">#FF2E3836</color>
+    <color name="horror_blood">#FF8F161A</color>
+    <color name="horror_blood_bright">#FFC42329</color>
+    <color name="horror_sick_green">#FF5F8A72</color>
+    <color name="horror_text">#FFE2DDD1</color>
+    <color name="horror_text_dim">#FF9A9A92</color>
+    <color name="horror_amber">#FFC78E38</color>
+</resources>

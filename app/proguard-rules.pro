@@ -1,0 +1,2 @@
+-keep class com.nightmarehospital.game.** { *; }
+-dontwarn android.opengl.**
